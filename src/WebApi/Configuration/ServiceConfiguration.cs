@@ -631,6 +631,18 @@ public static class ServiceConfiguration
     }
     
     /// <summary>
+    /// Configures ElevenLabs service for conversational AI.
+    /// </summary>
+    public static void ConfigureElevenLabsService(
+        this IServiceCollection services,
+        IConfiguration configuration)
+    {
+        services.AddScoped<WebApi.Services.ElevenLabs.ElevenLabsWebSocketHandler>();
+        services.AddScoped<WebApi.Services.ElevenLabs.ElevenLabsTextToSpeechService>();
+        services.AddScoped<WebApi.Services.Speech.SpeechToTextService>();
+    }
+    
+    /// <summary>
     /// Configures JSON serialization options for ASP.NET Core controllers.
     /// </summary>
     /// <param name="options">The JSON options to configure.</param>

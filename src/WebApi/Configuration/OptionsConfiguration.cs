@@ -57,6 +57,7 @@ public static class OptionsConfiguration
         services.AddValidatedSettings<FrontendSettings>(configuration);
         services.AddValidatedSettings<RateLimitingSettings>(configuration);
         services.AddValidatedSettings<OAuthSettings>(configuration, hasValidator: false);
+        services.AddValidatedSettings<ElevenLabsSettings>(configuration, hasValidator: false);
         
         // enable automatic FluentValidation for ASP.NET Core model binding
         services.AddFluentValidationAutoValidation();

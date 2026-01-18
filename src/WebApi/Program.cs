@@ -35,6 +35,7 @@ builder.Services.ConfigureResponseCompression(builder.Environment);
 builder.Services.ConfigureResponseCaching(builder.Environment);
 builder.Services.ConfigureOpenTelemetry(builder.Configuration, builder.Logging, builder.Environment);
 builder.Services.ConfigureAuthServices(builder.Configuration);
+builder.Services.ConfigureElevenLabsService(builder.Configuration);
 
 var app = builder.Build();
 
@@ -79,6 +80,9 @@ if (app.Environment.IsProduction())
 
 // Routing must come before response caching
 app.UseRouting();
+
+// Enable WebSockets
+app.UseWebSockets();
 
 if (app.Environment.IsProduction())
 {
